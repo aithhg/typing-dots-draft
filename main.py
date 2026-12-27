@@ -1,17 +1,24 @@
-"""Entrypoint: write the one-line entry to /output/entry.txt (1-200 chars, one line)."""
-from pathlib import Path
+# Three dots, one deleted confession, one brave little "haha".
+import os
 
-LINE = "Those three dots were me writing 'I love you,' deleting it, and settling for 'haha' — so please read the haha as the draft it replaced."
-OUTPUT_PATH = Path("/output/entry.txt")
+UNSENT = "I love you,"
+ACTUALLY_SENT = "haha"
 
-def write_entry() -> Path:
-    assert "\n" not in LINE and 1 <= len(LINE) <= 200
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
-    return OUTPUT_PATH
+
+def final_message() -> str:
+    parts = [
+        f"Those three dots were me writing '{UNSENT}' deleting it,",
+        f"and settling for '{ACTUALLY_SENT}' — so please read the {ACTUALLY_SENT}",
+        "as the draft it replaced.",
+    ]
+    return " ".join(parts)
+
 
 def main() -> None:
-    write_entry()
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "wb") as out:
+        out.write(final_message().encode("utf-8"))
+
 
 if __name__ == "__main__":
     main()
